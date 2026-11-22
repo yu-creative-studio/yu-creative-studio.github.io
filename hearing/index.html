@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ヒアリングシート｜YU DESIGN</title>
+  <meta name="theme-color" content="#F5F2EC">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../guide/guide.css">
+  <link rel="stylesheet" href="hearing.css">
+</head>
+<body class="guide-page hearing-page">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="g-header">
+    <div class="g-header__inner">
+      <span class="logo__mark g-header__logo" aria-hidden="true">yu.</span>
+      <span class="g-header__label">ヒアリングシート</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="g-hero" id="top">
+      <div class="g-wrap">
+        <p class="g-kicker">YU DESIGN ／ ホームページ制作</p>
+        <h1 class="g-hero__title">はじめに、<br><em>お店のこと</em>を<br>教えてください</h1>
+        <p class="g-hero__lead">入力は<b>5分ほど</b>です。わかる範囲で大丈夫です。<br>いただいた内容をもとに、お見積りをLINEでお送りします。</p>
+        <ol class="h-flow" aria-label="ご契約までの流れ">
+          <li class="is-now"><span>1</span>ヒアリング</li>
+          <li><span>2</span>お見積り</li>
+          <li><span>3</span>ご契約</li>
+          <li><span>4</span>制作スタート</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="g-sec h-sec" id="form-area">
+      <div class="g-wrap">
+        <form id="hearing-form" class="h-form" novalidate>
+          <!-- スパム対策（画面には表示しない） -->
+          <div class="h-hp" aria-hidden="true">
+            <label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <!-- お店の情報 -->
+          <fieldset class="h-group">
+            <legend class="g-h2">お店の情報</legend>
+
+            <div class="h-field">
+              <label class="h-label" for="f-shop">店舗名<span class="h-req">必須</span></label>
+              <input class="h-input" id="f-shop" type="text" name="shop" required autocomplete="organization">
+            </div>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-category">
+              <p class="h-label" id="l-category">業種<span class="h-req">必須</span></p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="radio" name="category" value="飲食店" required><span>飲食店</span></label>
+                <label class="h-choice"><input type="radio" name="category" value="美容室"><span>美容室</span></label>
+                <label class="h-choice"><input type="radio" name="category" value="ネイル・まつげ"><span>ネイル・まつげ</span></label>
+                <label class="h-choice"><input type="radio" name="category" value="整体・リラクゼーション"><span>整体・リラクゼーション</span></label>
+                <label class="h-choice"><input type="radio" name="category" value="その他"><span>その他</span></label>
+              </div>
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-name">お名前<span class="h-req">必須</span></label>
+              <input class="h-input" id="f-name" type="text" name="name" required autocomplete="name">
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-line">LINEの表示名<span class="h-req">必須</span></label>
+              <p class="h-help">LINEのやり取りと照らし合わせるために使います</p>
+              <input class="h-input" id="f-line" type="text" name="line_name" required>
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-address">店舗の所在地<span class="h-req">必須</span></label>
+              <input class="h-input" id="f-address" type="text" name="address" required autocomplete="street-address">
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-tel">電話番号<span class="h-req">必須</span></label>
+              <input class="h-input" id="f-tel" type="tel" name="tel" required autocomplete="tel" inputmode="tel">
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-email">メールアドレス<span class="h-req">必須</span></label>
+              <input class="h-input" id="f-email" type="email" name="email" required autocomplete="email" inputmode="email">
+            </div>
+          </fieldset>
+
+          <!-- ご希望の内容 -->
+          <fieldset class="h-group">
+            <legend class="g-h2">ご希望の内容</legend>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-plan">
+              <p class="h-label" id="l-plan">ご希望のプラン<span class="h-req">必須</span></p>
+              <div class="h-choices h-choices--col">
+                <label class="h-choice"><input type="radio" name="plan" value="BASIC（縦長1ページ・33,000円）" required><span><b>BASIC</b>縦長1ページ・33,000円</span></label>
+                <label class="h-choice"><input type="radio" name="plan" value="STANDARD（トップ＋2ページ・66,000円）"><span><b>STANDARD</b>トップ＋2ページ・66,000円</span></label>
+                <label class="h-choice"><input type="radio" name="plan" value="まだ決めていない"><span>まだ決めていない</span></label>
+              </div>
+            </div>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-monitor">
+              <p class="h-label" id="l-monitor">モニター価格のご希望</p>
+              <div class="h-choices h-choices--col">
+                <label class="h-choice"><input type="radio" name="monitor" value="希望する"><span><b>希望する</b>制作実績への掲載とお客様の声にご協力いただける方・先着5名</span></label>
+                <label class="h-choice"><input type="radio" name="monitor" value="希望しない"><span>希望しない</span></label>
+              </div>
+            </div>
+
+            <div class="h-field">
+              <p class="h-label">ホームページの目的<span class="h-multi">いくつでも</span></p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="checkbox" name="purpose" value="お店の雰囲気を伝えたい"><span>お店の雰囲気を伝えたい</span></label>
+                <label class="h-choice"><input type="checkbox" name="purpose" value="予約・問い合わせを増やしたい"><span>予約・問い合わせを増やしたい</span></label>
+                <label class="h-choice"><input type="checkbox" name="purpose" value="メニューや料金を見せたい"><span>メニューや料金を見せたい</span></label>
+                <label class="h-choice"><input type="checkbox" name="purpose" value="求人に使いたい"><span>求人に使いたい</span></label>
+                <label class="h-choice"><input type="checkbox" name="purpose" value="その他"><span>その他</span></label>
+              </div>
+            </div>
+
+            <div class="h-field">
+              <p class="h-label">載せたい内容<span class="h-multi">いくつでも</span></p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="checkbox" name="contents" value="お店の紹介"><span>お店の紹介</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="メニュー・料金"><span>メニュー・料金</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="営業時間・定休日"><span>営業時間・定休日</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="アクセス・地図"><span>アクセス・地図</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="写真ギャラリー"><span>写真ギャラリー</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="予約・問い合わせ先"><span>予約・問い合わせ先</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="Instagramなどのリンク"><span>Instagramなどのリンク</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="スタッフ紹介"><span>スタッフ紹介</span></label>
+                <label class="h-choice"><input type="checkbox" name="contents" value="その他"><span>その他</span></label>
+              </div>
+            </div>
+
+            <div class="h-field">
+              <p class="h-label">好きな雰囲気<span class="h-multi">いくつでも</span></p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="checkbox" name="mood" value="シンプル"><span>シンプル</span></label>
+                <label class="h-choice"><input type="checkbox" name="mood" value="ナチュラル"><span>ナチュラル</span></label>
+                <label class="h-choice"><input type="checkbox" name="mood" value="高級感"><span>高級感</span></label>
+                <label class="h-choice"><input type="checkbox" name="mood" value="かわいい"><span>かわいい</span></label>
+                <label class="h-choice"><input type="checkbox" name="mood" value="和風"><span>和風</span></label>
+                <label class="h-choice"><input type="checkbox" name="mood" value="おまかせ"><span>おまかせ</span></label>
+              </div>
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-reference">参考にしたいサイト<span class="h-opt">任意</span></label>
+              <p class="h-help">URLを貼り付けるだけでOKです</p>
+              <textarea class="h-input h-textarea" id="f-reference" name="reference" rows="3"></textarea>
+            </div>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-timing">
+              <p class="h-label" id="l-timing">公開したい時期</p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="radio" name="timing" value="1か月以内"><span>1か月以内</span></label>
+                <label class="h-choice"><input type="radio" name="timing" value="2か月以内"><span>2か月以内</span></label>
+                <label class="h-choice"><input type="radio" name="timing" value="特に決まっていない"><span>特に決まっていない</span></label>
+              </div>
+            </div>
+
+            <div class="h-field">
+              <label class="h-label" for="f-domain">希望のドメイン名<span class="h-opt">任意</span></label>
+              <p class="h-help">例：shop-name.com　決まっていなければ空欄でOKです（こちらでご提案します）</p>
+              <input class="h-input" id="f-domain" type="text" name="domain" inputmode="url" autocapitalize="off" spellcheck="false">
+            </div>
+          </fieldset>
+
+          <!-- 素材について -->
+          <fieldset class="h-group">
+            <legend class="g-h2">素材について</legend>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-photos">
+              <p class="h-label" id="l-photos">お店の写真</p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="radio" name="photos" value="ある"><span>ある</span></label>
+                <label class="h-choice"><input type="radio" name="photos" value="一部ある"><span>一部ある</span></label>
+                <label class="h-choice"><input type="radio" name="photos" value="ない"><span>ない</span></label>
+              </div>
+            </div>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-logo">
+              <p class="h-label" id="l-logo">ロゴ</p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="radio" name="logo" value="ある"><span>ある</span></label>
+                <label class="h-choice"><input type="radio" name="logo" value="ない"><span>ない</span></label>
+              </div>
+            </div>
+
+            <div class="h-field" role="radiogroup" aria-labelledby="l-text">
+              <p class="h-label" id="l-text">掲載する文章</p>
+              <div class="h-choices">
+                <label class="h-choice"><input type="radio" name="text" value="自分で用意する"><span>自分で用意する</span></label>
+                <label class="h-choice"><input type="radio" name="text" value="相談したい"><span>相談したい</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 今お使いのもの -->
+          <fieldset class="h-group">
+            <legend class="g-h2">今お使いのもの</legend>
+            <div class="h-field">
+              <label class="h-label" for="f-current">今のホームページ・Instagram・GoogleマップなどのURL<span class="h-opt">任意</span></label>
+              <textarea class="h-input h-textarea" id="f-current" name="current_urls" rows="3"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- その他 -->
+          <fieldset class="h-group">
+            <legend class="g-h2">その他</legend>
+            <div class="h-field">
+              <label class="h-label" for="f-message">ご要望・ご質問<span class="h-opt">任意</span></label>
+              <textarea class="h-input h-textarea" id="f-message" name="message" rows="5"></textarea>
+            </div>
+
+            <div class="h-field h-privacy">
+              <p class="h-privacy__text">入力いただいた情報は、ホームページ制作のご連絡・お見積り・ご契約のためにのみ使用し、ご本人の同意なく第三者に提供することはありません。</p>
+              <label class="h-check"><input type="checkbox" name="privacy" value="同意する" required><span>個人情報の取り扱いに同意する</span><span class="h-req">必須</span></label>
+            </div>
+          </fieldset>
+
+          <p class="h-error" id="h-error" role="alert" hidden></p>
+
+          <div class="h-submit">
+            <button class="h-button" type="submit" id="h-button">内容を送信する</button>
+            <p class="h-submit__note">送信後、2日以内に公式LINEでご連絡します。</p>
+          </div>
+        </form>
+
+        <!-- 送信後の画面 -->
+        <div class="h-thanks" id="h-thanks" hidden tabindex="-1">
+          <p class="h-thanks__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
+          </p>
+          <h2 class="h-thanks__title">送信ありがとうございました。</h2>
+          <p class="h-thanks__text">内容を確認し、<b>2日以内</b>に公式LINEでご連絡します。<br>送信が完了したことを、公式LINEで一言お知らせいただけるとスムーズです。</p>
+          <a class="g-end__btn h-thanks__btn" href="https://lin.ee/7rMoP1g" target="_blank" rel="noopener"><img src="../assets/line-icon.png" alt="" width="28" height="28">公式LINEに戻る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="g-footer">
+    <p><span class="logo__mark" aria-hidden="true">yu.</span><small>© YU DESIGN</small></p>
+  </footer>
+
+  <script>
+  (function () {
+    // ===== 送信先（Google Apps Script のウェブアプリURL）=====
+    var GAS_URL = "（手順6でコピーしたURL）";
+
+    var form = document.getElementById("hearing-form");
+    var button = document.getElementById("h-button");
+    var errorBox = document.getElementById("h-error");
+    var thanks = document.getElementById("h-thanks");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.hidden = false;
+    }
+
+    // 入力し直したら、その項目のエラー表示を消す
+    form.addEventListener("input", function (ev) {
+      var f = ev.target.closest(".h-field");
+      if (f) f.classList.remove("is-invalid");
+    });
+    form.addEventListener("change", function (ev) {
+      var f = ev.target.closest(".h-field");
+      if (f) f.classList.remove("is-invalid");
+    });
+
+    function validate() {
+      var firstBad = null;
+      form.querySelectorAll(".h-field").forEach(function (f) { f.classList.remove("is-invalid"); });
+      form.querySelectorAll("[required]").forEach(function (el) {
+        if (el.checkValidity()) return;
+        var f = el.closest(".h-field");
+        if (f) f.classList.add("is-invalid");
+        if (!firstBad) firstBad = f || el;
+      });
+      return firstBad;
+    }
+
+    form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      errorBox.hidden = true;
+
+      var bad = validate();
+      if (bad) {
+        showError("入力されていない項目があります。赤く表示された項目をご確認ください。");
+        bad.scrollIntoView({ behavior: "smooth", block: "center" });
+        var input = bad.querySelector("input, textarea");
+        if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 400);
+        return;
+      }
+
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(GAS_URL)) {
+        showError("ただいま送信の準備中です。お手数ですが、公式LINEからご連絡ください。");
+        return;
+      }
+
+      var fd = new FormData(form);
+      var body = new URLSearchParams();
+      new Set(fd.keys()).forEach(function (key) {
+        body.append(key, fd.getAll(key).join("、")); // 複数選択は「、」でつなぐ
+      });
+
+      button.disabled = true;
+      button.textContent = "送信中…";
+      try {
+        await fetch(GAS_URL, { method: "POST", mode: "no-cors", body: body });
+        form.hidden = true;
+        thanks.hidden = false;
+        document.querySelector(".h-flow").hidden = true;
+        thanks.scrollIntoView({ behavior: "smooth", block: "start" });
+        thanks.focus({ preventScroll: true });
+      } catch (e) {
+        button.disabled = false;
+        button.textContent = "内容を送信する";
+        showError("送信できませんでした。通信状態をご確認のうえ、もう一度お試しください。うまくいかない場合は、公式LINEからご連絡ください。");
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
