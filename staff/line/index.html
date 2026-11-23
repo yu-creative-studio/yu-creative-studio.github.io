@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#F5F2EC">
+<meta name="apple-mobile-web-app-title" content="返信テンプレ">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<title>YU DESIGN 返信テンプレ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column for the phone — fill-in panel, sticky jump bar, then templates in send order */
+:root {
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F5F2EC;
+  --card: #FBFAF7;
+  --ink: #1B1A18;
+  --sub: #6F6A62;
+  --line: #DED8CD;
+  --acc: #8A7354;
+  --acc-soft: #EDE5D8;
+  --fill: #FFF3C9;
+  --fill-ink: #5A4512;
+  --empty: #F3DDD6;
+  --empty-ink: #94402E;
+  --line-green: #06C755;
+  --f-ja: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --f-en: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --f-mark: "Cormorant Garamond", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171614; --card: #201F1C; --ink: #EEE9E0; --sub: #A39D93; --line: #34312C;
+    --acc: #C9B08A; --acc-soft: #2E2920; --fill: #3D3214; --fill-ink: #F2DC9A;
+    --empty: #3B221C; --empty-ink: #F0A893; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171614; --card: #201F1C; --ink: #EEE9E0; --sub: #A39D93; --line: #34312C;
+  --acc: #C9B08A; --acc-soft: #2E2920; --fill: #3D3214; --fill-ink: #F2DC9A;
+  --empty: #3B221C; --empty-ink: #F0A893; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-ja); font-size: 15px; line-height: 1.75; letter-spacing: .02em; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+
+header.top { padding-block: 28px 18px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.mark { font-family: var(--f-mark); font-size: 40px; line-height: 1; font-weight: 500; }
+header.top h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: .06em; text-wrap: balance; }
+header.top p { margin: 0; flex-basis: 100%; color: var(--sub); font-size: 13.5px; }
+
+/* fill-in panel */
+details.fields { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+details.fields summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+details.fields summary::-webkit-details-marker { display: none; }
+details.fields summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--sub); border-bottom: 2px solid var(--sub); transform: rotate(45deg); transition: transform .2s; }
+details.fields[open] summary::after { transform: rotate(-135deg); }
+.count { font-family: var(--f-en); font-size: 12px; font-weight: 600; color: var(--sub); background: var(--acc-soft); padding: 1px 8px; border-radius: 99px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 14px; padding: 4px 16px 16px; }
+.f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.f label { font-size: 12.5px; font-weight: 700; color: var(--sub); letter-spacing: .04em; }
+.f input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); min-width: 0; }
+.f input:focus { outline: none; border-color: var(--acc); }
+.f .row { display: flex; gap: 6px; }
+.f .row input { flex: 1; }
+.mini { font: inherit; font-size: 12.5px; font-weight: 700; padding: 0 10px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.fields-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 16px 16px; font-size: 12.5px; color: var(--sub); flex-wrap: wrap; }
+.btn-clear { font: inherit; font-size: 13px; font-weight: 700; border: 0; background: none; color: var(--empty-ink); cursor: pointer; padding: 4px 0; }
+
+/* flow */
+.flow { margin-top: 22px; }
+.flow h2, .sec-h { font-size: 13px; font-weight: 700; letter-spacing: .16em; color: var(--sub); margin: 0 0 10px; }
+.flow ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.flow li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.6; }
+.flow li a { color: inherit; text-decoration: none; display: contents; }
+.flow .n { font-family: var(--f-en); font-weight: 600; font-size: 12px; color: var(--acc); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.flow .w { color: var(--sub); }
+.flow b { font-weight: 700; }
+
+/* jump bar */
+nav.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); margin-top: 22px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.jump .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+nav.jump .chips::-webkit-scrollbar { display: none; }
+nav.jump a { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink); text-decoration: none; padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); white-space: nowrap; }
+nav.jump a span { font-family: var(--f-en); color: var(--acc); margin-right: 4px; font-variant-numeric: tabular-nums; }
+
+/* templates */
+.list { display: grid; gap: 18px; margin-top: 20px; }
+article.t { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); }
+.t-head { padding: 14px 16px 10px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; }
+.t-no { font-family: var(--f-en); font-weight: 600; font-size: 13px; color: var(--acc); font-variant-numeric: tabular-nums; grid-row: span 2; }
+.t-title { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+.t-when { margin: 0; font-size: 13px; color: var(--sub); line-height: 1.6; }
+.t-note { margin: 0 16px 10px; font-size: 13px; line-height: 1.65; padding: 8px 12px; background: var(--acc-soft); border-radius: 8px; }
+.t-note b { font-weight: 700; }
+.t-body { margin: 0 16px; padding: 14px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; line-height: 1.85; max-height: 22em; overflow: auto; }
+.t-body .v { background: var(--fill); color: var(--fill-ink); border-radius: 3px; padding: 0 2px; }
+.t-body .e { background: var(--empty); color: var(--empty-ink); border-radius: 3px; padding: 0 2px; font-weight: 700; }
+.t-foot { display: flex; align-items: center; gap: 10px; padding: 12px 16px 14px; flex-wrap: wrap; }
+.copy { font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .06em; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); cursor: pointer; flex: 1 1 auto; max-width: 260px; }
+.copy svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.copy.done { background: var(--line-green); color: #fff; }
+.warn { font-size: 12.5px; color: var(--empty-ink); font-weight: 700; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+footer.f2 { margin-top: 32px; color: var(--sub); font-size: 12.5px; line-height: 1.8; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="mark" aria-hidden="true">yu.</span>
+    <h1>返信テンプレ集</h1>
+    <p>ご依頼から納品まで、LINEで送る文をまとめています。上の欄に入れた内容が、文中に自動で入ります。</p>
+  </header>
+
+  <details class="fields" id="fields" open>
+    <summary>このお客様の情報 <span class="count" id="filled-count">0/12</span></summary>
+    <div class="fgrid">
+      <div class="f"><label for="v-shop">店舗名</label><input id="v-shop" data-k="shop" autocomplete="off"></div>
+      <div class="f"><label for="v-quote">見積番号</label><input id="v-quote" data-k="quote" placeholder="Q-2026-001" autocomplete="off" autocapitalize="characters"></div>
+      <div class="f"><label for="v-plan">プラン</label><input id="v-plan" data-k="plan" placeholder="STANDARD（モニター価格）" autocomplete="off"></div>
+      <div class="f"><label for="v-amount">制作料金（税込）</label><input id="v-amount" data-k="amount" placeholder="44,000円" autocomplete="off"></div>
+      <div class="f"><label for="v-paydue">振込期限</label><div class="row"><input id="v-paydue" data-k="paydue" placeholder="11月30日（月）" autocomplete="off"><button class="mini" type="button" data-days="7" data-to="v-paydue">7日後</button></div></div>
+      <div class="f"><label for="v-domain">ドメイン名</label><input id="v-domain" data-k="domain" placeholder="shop-name.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="f"><label for="v-preview">確認用URL</label><input id="v-preview" data-k="preview" placeholder="https://yu-creative-studio.github.io/client-〇〇/" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="f"><label for="v-deadline">確認の返信期限</label><div class="row"><input id="v-deadline" data-k="deadline" placeholder="11月30日（月）" autocomplete="off"><button class="mini" type="button" data-days="7" data-to="v-deadline">7日後</button></div></div>
+      <div class="f"><label for="v-limit">修正の上限</label><input id="v-limit" data-k="limit" placeholder="3回（STANDARD）" autocomplete="off"></div>
+      <div class="f"><label for="v-remain">残りの修正回数</label><input id="v-remain" data-k="remain" placeholder="2回" autocomplete="off"></div>
+      <div class="f"><label for="v-ns1">ネームサーバー1</label><input id="v-ns1" data-k="ns1" placeholder="xxxx.ns.cloudflare.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="f"><label for="v-ns2">ネームサーバー2</label><input id="v-ns2" data-k="ns2" placeholder="xxxx.ns.cloudflare.com" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    </div>
+    <div class="fields-foot">
+      <span>入力はこの端末のブラウザにだけ残ります。</span>
+      <button class="btn-clear" type="button" id="clear">すべて消す（次のお客様へ）</button>
+    </div>
+  </details>
+
+  <section class="flow" aria-labelledby="flow-h">
+    <h2 id="flow-h">送る順番</h2>
+    <ol>
+      <li><a href="#t1"><span class="n">01</span><span><b>問い合わせが来たら</b><span class="w"> → ヒアリングシート</span></span></a></li>
+      <li><a href="#t2"><span class="n">02</span><span><b>ヒアリングシートが届いたら</b><span class="w"> → 見積書＋お申込みページ</span></span></a></li>
+      <li><a href="#t3"><span class="n">03</span><span><b>申し込みが届いたら</b><span class="w"> → 受付＋請求書</span></span></a></li>
+      <li><a href="#t4"><span class="n">04</span><span><b>入金を確認したら</b><span class="w"> → 制作開始＋素材のお願い</span></span></a></li>
+      <li><a href="#t5"><span class="n">05</span><span><b>続けて</b><span class="w"> → ドメイン準備のお願い</span></span></a></li>
+      <li><a href="#t7"><span class="n">07</span><span><b>確認用ページができたら</b><span class="w"> → 確認のお願い（7日以内）</span></span></a></li>
+      <li><a href="#t8"><span class="n">08</span><span><b>修正したら</b><span class="w"> → 修正完了</span></span></a></li>
+      <li><a href="#t10"><span class="n">10</span><span><b>招待が届いたら</b><span class="w"> → ネームサーバー</span></span></a></li>
+      <li><a href="#t11"><span class="n">11</span><span><b>公開できたら</b><span class="w"> → 公開完了</span></span></a></li>
+    </ol>
+  </section>
+
+  <nav class="jump" aria-label="テンプレートへ移動"><div class="chips" id="chips"></div></nav>
+
+  <div class="list" id="list"></div>
+
+  <footer class="f2">
+    <p>リンク：ヒアリングシート https://yu-creative-studio.github.io/hearing/ ／ お申込み https://yu-creative-studio.github.io/apply/ ／ 手順ページ https://yu-creative-studio.github.io/guide/</p>
+    <p>見積書・請求書は、プロジェクトの「見積書・請求書の作り方」のとおりにClaudeで作ります。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var LABELS = {
+    shop: "店舗名", quote: "見積番号", plan: "プラン", amount: "制作料金", paydue: "振込期限",
+    domain: "ドメイン名", preview: "確認用URL", deadline: "返信期限", limit: "修正の上限",
+    remain: "残りの回数", ns1: "ネームサーバー1", ns2: "ネームサーバー2"
+  };
+  var SIGN = "\n\nYU DESIGN";
+
+  var T = [
+    { id: "t1", short: "問い合わせ", title: "問い合わせが来たら", when: "最初のメッセージへの返信。ヒアリングシートをお願いする。",
+      body: "お問い合わせいただき、ありがとうございます。\nYU DESIGNです。\n\nまずは、お店のことを教えてください。\n以下のヒアリングシート（5分ほど）にご入力いただくと、内容をもとにお見積りをお送りします。\n\nhttps://yu-creative-studio.github.io/hearing/\n\nわかる範囲でご入力いただければ大丈夫です。\nご不明な点がございましたら、このLINEでお気軽にご相談ください。" + SIGN },
+    { id: "t2", short: "ヒアリング受付", title: "ヒアリングシートが届いたら", when: "2日以内に。見積書を送り、お申込みページを案内する。",
+      note: "<b>先に見積書のPDFを送ってから</b>、この文を送ります。見積番号を必ず入れてください。",
+      body: "ヒアリングシートへのご入力、ありがとうございました。\n内容をもとに、お見積書をお送りしました。\n\n【ご提案内容】\n・プラン：{plan}\n・制作料金：{amount}（税込）\n・月額費用：なし\n\n内容にお間違いがなければ、以下のお申込みページで契約内容をご確認のうえ、お申し込みください。\n\nhttps://yu-creative-studio.github.io/apply/\n\n【お見積書の番号】\n{quote}\n（お申込みページの入力欄で使います）\n\n内容の変更やご不明な点がございましたら、お気軽にご相談ください。" + SIGN },
+    { id: "t3", short: "申込受付", title: "申し込みが届いたら", when: "受付を知らせ、請求書を送る。この時点で契約成立（約款 第1条）。",
+      note: "<b>先に請求書のPDFを送ってから</b>、この文を送ります。スプレッドシートの「申込」シートで内容を確認してから送ってください。",
+      body: "お申し込みいただき、ありがとうございます。\n受付が完了しました。\n\n請求書をお送りしましたので、\n{paydue}までにお振り込みをお願いいたします。\n（振込手数料はお客様のご負担となります）\n\nご入金を確認しましたら、制作を始めます。\n今後ともよろしくお願いいたします。" + SIGN },
+    { id: "t4", short: "入金確認", title: "入金を確認したら", when: "制作開始を知らせ、素材をお願いする。続けて05を送る。",
+      body: "ご入金を確認いたしました。ありがとうございます。\n本日より制作を始めます。\n\n制作にあたり、以下の素材のご用意をお願いいたします。\n\n【お送りいただきたいもの】\n・お店の写真（外観・店内・メニューなど）\n・ロゴ（お持ちの場合）\n・掲載する文章\n・メニュー・料金\n・営業時間・定休日\n\n写真は、このLINEにそのままお送りいただいて大丈夫です。\nそろっているものから、少しずつお送りいただければ問題ありません。\n\n続けて、ドメイン（ホームページの住所）のご準備についてご案内します。" + SIGN },
+    { id: "t5", short: "ドメイン準備", title: "ドメイン準備のお願い", when: "04のすぐ後に。入金前には送らない（キャンセル時にドメイン代が無駄になるため）。",
+      body: "ホームページの公開に向けて、ドメインの準備をお願いいたします。\n\n以下の手順ページに、画像付きで3つのステップをまとめています。\n\nhttps://yu-creative-studio.github.io/guide/\n\n【今回取得していただくドメイン】\n{domain}\n\n【Cloudflare招待用メールアドレス】\nyu.creative.design04@gmail.com\n\n手順ページに沿って、以下の3つをお願いいたします。\n\nSTEP 1：Xserverドメインでドメインを購入\nSTEP 2：Cloudflareに無料登録し、メール認証後、YU DESIGNをAdministratorとして招待\nSTEP 3：購入したドメインの管理画面で、こちらからお送りするネームサーバーを設定\n\nそれぞれの設定が完了しましたら、画面のスクリーンショットをLINEでお送りください。\n\n【大切なお願い】\n・Cloudflareの確認メールが届いたら、必ずメール内のリンクを押してください。\n・パスワードや認証コードはLINEで送らないでください。\n・ネームサーバーは手入力せず、コピーして貼り付けてください。\n\n途中でわからなくなった場合は、その画面のスクリーンショットをLINEで送っていただければご案内します。\n\nよろしくお願いいたします。" + SIGN },
+    { id: "t6", short: "登録で迷ったら", title: "Cloudflareの登録で迷ったとき", when: "STEP 2で止まっているとき。招待エラーの多くは、確認メールのリンクの押し忘れ。",
+      body: "Cloudflareの登録についてご案内します。\n\nまずは以下の手順ページを開いてください。\n\nhttps://yu-creative-studio.github.io/guide/#step2\n\nCloudflareの無料アカウントを作成した後、登録したメールアドレスに届く確認メールのリンクを必ず押してください。\n（このリンクを押していないと、招待ができません）\n\nその後、YU DESIGNのメールアドレス（yu.creative.design04@gmail.com）をAdministratorとして招待してください。\n\n操作がわからない場合は、現在表示されている画面のスクリーンショットを送ってください。\n一緒に確認しながら進めていきましょう。" + SIGN },
+    { id: "t7", short: "確認のお願い", title: "確認用ページができたら", when: "返信期限は送った日から7日後（約款 第6条）。",
+      body: "確認用のページができました。\nスマートフォンでご覧いただき、直したいところがあれば教えてください。\n\n{preview}\n\n【修正について】\n・修正は{limit}までです。\n・一度にまとめてお送りいただいたご要望を1回と数えます。\n\n【お返事の期限】\n{deadline}までにお返事をお願いいたします。\n期限までにお返事がない場合は、確認済みとして制作完了とさせていただきます。\n\n※まだ公開前の確認用ページです。検索には表示されません。" + SIGN },
+    { id: "t8", short: "修正完了", title: "修正が終わったら", when: "残りの回数と、次の返信期限（7日後）を入れる。",
+      body: "ご依頼いただいた修正が完了いたしました。\n\nお手数ですが、確認用ページをもう一度開いていただき、変更内容をご確認ください。\n（変わっていない場合は、ページを再読み込みしてください）\n\n{preview}\n\n残りの修正回数：{remain}\n\nこのままでよろしければ「OKです」とお返事ください。\n{deadline}までにお返事をお願いいたします。\n\nほかに気になる点がございましたら、お気軽にご連絡ください。" + SIGN },
+    { id: "t9", short: "リマインド", title: "返信がないとき", when: "返信期限の2日前に。",
+      body: "お世話になっております。YU DESIGNです。\n確認用ページはご覧いただけましたでしょうか。\n\n{preview}\n\n{deadline}までにお返事がない場合は、現在の内容で確認済みとして制作完了とさせていただきます。\n\nお忙しいところ恐縮ですが、「OKです」の一言だけでも大丈夫です。\nよろしくお願いいたします。" + SIGN },
+    { id: "t10", short: "ネームサーバー", title: "ネームサーバーを送るとき", when: "招待を承認し、お客様のCloudflareにドメインを追加した後。",
+      note: "ネームサーバーはお客様ごとに違います。<b>Cloudflareの画面からコピーして</b>、上の欄に貼り付けてください。",
+      body: "Cloudflare側の設定が完了しました。\n\n以下の2つのネームサーバーをお送りします。\n\n【ネームサーバー①】\n{ns1}\n\n【ネームサーバー②】\n{ns2}\n\n手順ページのSTEP 3に沿って、Xserverドメインの管理画面を開き、上記2つをコピーして貼り付けてください。\n\nhttps://yu-creative-studio.github.io/guide/#step3\n\n※手入力はせず、コピー＆ペーストでお願いいたします。1文字でも違うとつながりません。\n\n設定が完了しましたら、完了画面のスクリーンショットをLINEでお送りください。\n確認後、YU DESIGN側で公開作業を進めます。" + SIGN },
+    { id: "t11", short: "公開完了", title: "公開できたら", when: "wwwあり・なし、スマホ・パソコンで表示を確認してから。",
+      body: "ホームページの公開が完了いたしました。\n\nこのたびはYU DESIGNにご依頼いただき、誠にありがとうございます。\n\n【公開URL】\nhttps://{domain}\n\nこちらからホームページをご確認いただけます。\n\n【公開後について】\n・公開後30日間は、不具合の修正を無料で対応いたします。\n・文字や写真の差し替えは1回3,300円、ページの追加は11,000円〜で承ります。\n・ドメインは毎年、ご登録のカードで自動更新されます。\n\n公開後の変更をご希望の場合も、このLINEからお気軽にご相談ください。\n今後ともよろしくお願いいたします。" + SIGN },
+    { id: "t12", short: "お客様の声", title: "お客様の声のお願い", when: "モニター価格のお客様に、11の後で。",
+      body: "あわせて、ひとつお願いがございます。\n\nモニター価格でのご依頼の際にお伝えしていたとおり、制作実績に掲載する「お客様の声」として、ホームページを作ってみてのご感想をいただけますと嬉しいです。\n\n・依頼してよかったこと\n・ホームページができてからの変化\nなど、一言で大丈夫です。\n（お名前は店舗名のみ掲載いたします）\n\nどうぞよろしくお願いいたします。" + SIGN }
+  ];
+
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem("yu-line-vals") || "{}") || {}; } catch (e) { store = {}; }
+  var inputs = document.querySelectorAll("[data-k]");
+  inputs.forEach(function (el) { if (store[el.dataset.k]) el.value = store[el.dataset.k]; });
+
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function val(k) { return (store[k] || "").trim(); }
+  function plain(body) {
+    return body.replace(/\{(\w+)\}/g, function (_, k) { return val(k) || ("［" + LABELS[k] + "］"); });
+  }
+  function rich(body) {
+    return esc(body).replace(/\{(\w+)\}/g, function (_, k) {
+      var v = val(k);
+      return v ? '<span class="v">' + esc(v) + "</span>" : '<span class="e">［' + LABELS[k] + "］</span>";
+    });
+  }
+  function missing(body) {
+    var m = body.match(/\{(\w+)\}/g) || [], out = [];
+    m.forEach(function (t) { var k = t.slice(1, -1); if (!val(k) && out.indexOf(LABELS[k]) < 0) out.push(LABELS[k]); });
+    return out;
+  }
+
+  var list = document.getElementById("list"), chips = document.getElementById("chips");
+  T.forEach(function (t, i) {
+    var n = String(i + 1).padStart(2, "0");
+    var a = document.createElement("a"); a.href = "#" + t.id; a.innerHTML = "<span>" + n + "</span>" + t.short; chips.appendChild(a);
+    var el = document.createElement("article"); el.className = "t"; el.id = t.id;
+    el.innerHTML =
+      '<div class="t-head"><span class="t-no">' + n + '</span><h3 class="t-title">' + t.title + '</h3><p class="t-when">' + t.when + "</p></div>" +
+      (t.note ? '<p class="t-note">' + t.note + "</p>" : "") +
+      '<div class="t-body" id="' + t.id + '-body"></div>' +
+      '<div class="t-foot"><button class="copy" type="button" id="' + t.id + '-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>コピー</button><span class="warn" id="' + t.id + '-warn"></span></div>';
+    list.appendChild(el);
+    el.querySelector(".copy").addEventListener("click", function (ev) { copy(t, ev.currentTarget); });
+  });
+
+  function render() {
+    var filled = 0;
+    Object.keys(LABELS).forEach(function (k) { if (val(k)) filled++; });
+    document.getElementById("filled-count").textContent = filled + "/" + Object.keys(LABELS).length;
+    T.forEach(function (t) {
+      document.getElementById(t.id + "-body").innerHTML = rich(t.body);
+      var m = missing(t.body);
+      document.getElementById(t.id + "-warn").textContent = m.length ? "未入力：" + m.join("、") : "";
+    });
+  }
+
+  function copy(t, btn) {
+    var text = plain(t.body);
+    function ok() {
+      btn.classList.add("done"); btn.lastChild.textContent = "コピーしました";
+      setTimeout(function () { btn.classList.remove("done"); btn.lastChild.textContent = "コピー"; }, 1600);
+    }
+    function fallback() {
+      var box = document.getElementById(t.id + "-body");
+      var r = document.createRange(); r.selectNodeContents(box);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var done = false; try { done = document.execCommand("copy"); } catch (e) {}
+      if (done) ok(); else { btn.lastChild.textContent = "選択しました。長押しでコピー"; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+
+  function save() { try { localStorage.setItem("yu-line-vals", JSON.stringify(store)); } catch (e) {} }
+  inputs.forEach(function (el) {
+    el.addEventListener("input", function () { store[el.dataset.k] = el.value; save(); render(); });
+  });
+
+  var W = "日月火水木金土";
+  document.querySelectorAll("[data-days]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = new Date(); d.setDate(d.getDate() + Number(b.dataset.days));
+      var s = (d.getMonth() + 1) + "月" + d.getDate() + "日（" + W[d.getDay()] + "）";
+      var el = document.getElementById(b.dataset.to); el.value = s;
+      store[el.dataset.k] = s; save(); render();
+    });
+  });
+
+  var armed = false, clr = document.getElementById("clear");
+  clr.addEventListener("click", function () {
+    if (!armed) { armed = true; clr.textContent = "もう一度押すと消えます"; setTimeout(function () { armed = false; clr.textContent = "すべて消す（次のお客様へ）"; }, 2500); return; }
+    store = {}; save(); inputs.forEach(function (el) { el.value = ""; });
+    armed = false; clr.textContent = "すべて消す（次のお客様へ）"; render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
