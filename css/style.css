@@ -1017,3 +1017,6 @@ html:not(.js) .loader, .loader.is-skip { display: none; }
   .aft__icon { width: 44px; height: 44px; }
   .aft__price { grid-column: 2; }
 }
+
+/* privacy link in footer */
+.footer__privacy { display: inline-block; margin-right: 14px; color: inherit; font-family: var(--f-ja); font-size: 11px; letter-spacing: .06em; text-decoration: underline; text-underline-offset: 3px; }

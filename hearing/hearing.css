@@ -86,3 +86,4 @@
 @media (min-width: 768px) {
   .h-flow li { flex-direction: row; justify-content: center; font-size: 13px; padding: 12px 8px; }
 }
+.h-privacy__text a, .t-body a { color: var(--ink); text-underline-offset: 3px; }
