@@ -1,0 +1,23 @@
+/* YU DESIGN — application / terms (/apply/) */
+.t-sec { padding-top: 40px; }
+.t-sec .g-h2 small { display: block; margin-top: 4px; font-family: var(--f-ja); font-size: 13px; letter-spacing: .1em; color: var(--sub); }
+.t-points { background: var(--dark); color: var(--bg); padding: 22px 22px 18px; margin-bottom: 28px; border-left: 6px solid var(--acc); }
+.t-points__title { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: rgba(245,242,236,.7); }
+.t-points ul { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
+.t-points li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.8; }
+.t-points li::before { content: ""; position: absolute; left: 0; top: .78em; width: 6px; height: 6px; background: var(--acc); }
+.t-points b { color: #fff; }
+.t-body { font-size: 14.5px; line-height: 1.95; color: #3d3a35; }
+.t-lead { padding: 16px 18px; background: var(--card); border: 1px solid var(--line); }
+.t-art { padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
+.t-h { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .04em; color: var(--ink); margin-bottom: 8px; }
+.t-h span { flex: none; font-size: 13px; color: var(--acc); letter-spacing: .06em; }
+.t-ol { margin: 0; padding-left: 1.6em; list-style: decimal; }
+.t-ol > li::marker { color: var(--acc); font-weight: 700; }
+.t-ol > li { list-style: decimal; padding-left: .2em; margin-top: 4px; }
+.t-ul { margin: 6px 0 2px; padding-left: 1.2em; list-style: disc; }
+.t-ul > li { list-style: disc; }
+.t-sign { margin-top: 22px; text-align: right; font-size: 14px; font-weight: 700; letter-spacing: .12em; }
+.a-terms-link { margin-top: 10px; }
+.a-terms-link a { color: var(--ink); }
+#agree-field .h-check span:first-of-type { flex: 1 1 200px; line-height: 1.7; }
