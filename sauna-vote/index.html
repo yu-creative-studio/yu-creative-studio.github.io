@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サウナ日程投票</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="サウナニューカナコ厚木、いつ行く？">
+<meta property="og:description" content="12月22日〜25日の日程投票">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d363e;--deep:#082930;--line:#3c6770;--ink:#f3f7f6;--sub:#b5cdd0;--hot:#ff7a52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,.d b,#top b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.2;margin:0}
+h2{font-size:24px;margin-bottom:12px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}
+.w{max-width:720px;margin:auto;padding:32px 20px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:4px;border:1px solid var(--line);background:none;padding:8px 14px}
+input,textarea{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:48px}
+label{display:block;font-size:14px;margin:18px 0 6px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.main{background:var(--hot);border-color:var(--hot);color:#25100a;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font-size:clamp(30px,8vw,44px)}h1 span{display:inline-block}
+#top{margin-top:16px;padding:14px 0;border-block:1px solid var(--line)}
+#top b{font-size:24px;color:var(--hot)}
+.d{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.d b{font-size:50px;line-height:1}.d .wk{display:inline-block;font-size:15px;margin-left:5px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick button{font-size:22px;line-height:1;min-height:52px;padding:0}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink);font-weight:700}
+.r{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:6px}
+.bar{flex:1;height:6px;background:var(--deep);display:flex}.bar i{background:var(--hot)}.bar i+i{background:#8fb4b9}
+.best .bar{height:10px}
+.act{display:grid;gap:10px;margin-top:20px}
+#msg{min-height:26px;margin-top:10px;font-weight:500}
+</style>
+<main class="w">
+<h1><span>サウナニューカナコ</span><span>厚木、いつ行く？</span></h1>
+<div id="top" aria-live="polite"><span id="lead">集計を読み込んでいます</span></div>
+<form id="f">
+<div id="days"></div>
+<p class="sub" style="margin-top:10px">○ 行ける　△ 調整すれば行ける　× 行けない</p>
+<label for="name">名前</label><input id="name" maxlength="20" autocomplete="nickname">
+<label for="memo">ひとこと（任意）</label><input id="memo" maxlength="60" placeholder="例：19時以降なら行ける">
+<div class="act"><button class="main" id="send" hidden>この端末の集計に入れる</button><button type="button" id="copy">回答文をコピーしてLINEで送る</button></div>
+<p id="msg" role="status"></p>
+<textarea id="out" rows="4" readonly hidden aria-label="回答文"></textarea>
+</form>
+</main>
+
+<style>
+.dark{background:var(--deep)}
+.v{display:grid;grid-template-columns:1fr repeat(4,34px) 60px;align-items:center;text-align:center;border-bottom:1px solid var(--line);padding:6px 0}
+.v>:first-child{text-align:left;overflow-wrap:anywhere}
+.v button{border:0;padding:4px 0;font-size:14px;color:var(--sub)}.v button.n{font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.v small{grid-column:1/-1;text-align:left;color:var(--sub);font-size:14px}
+.y{color:var(--hot);font-weight:700}
+details{margin-top:28px}summary{cursor:pointer;padding:10px 0}
+</style>
+<section class="dark" id="host" hidden><div class="w">
+<h2>みんなの回答</h2><p class="sub">集計はこの端末のブラウザにだけ保存されます。</p>
+<div id="list"></div>
+<p id="undoBox" hidden style="margin-top:12px"><span id="undoT"></span> <button id="undo">元に戻す</button></p>
+<details id="imp" open><summary>LINEで届いた回答を取り込む</summary>
+<p class="sub">回答文をそのまま貼り付けてください。複数人分をまとめて貼れます。</p>
+<label for="paste">届いた回答文</label><textarea id="paste" rows="5"></textarea>
+<button id="take" style="margin-top:10px">取り込む</button> <button id="sum">集計結果をコピー</button><p id="impMsg" role="status"></p></details>
+</div></section>
+
+<footer class="w sub">
+<p>厚木市岡田1丁目3-1／無料駐車場あり</p>
+<p>候補日はすべて平日料金：90分 1,500円、120分 2,000円（2026年10月時点）</p>
+<p>通常は男性専用。レディースデイは月1回程度の予定。営業時間は公式の案内で確認を。</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),D=[['22','火'],['23','水'],['24','木'],['25','金']],M=['○','△','×'],TAG='【サウナ日程】';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let pick={},votes=[],db=null,loaded=false,last=null,busy=false;
+$('days').innerHTML=D.map(([d,w])=>`<div class="d" id="d${d}"><div><b>${d}</b><span class="wk">(${w})</span></div><div class="pick" role="group" aria-label="12月${d}日">${M.map((m,i)=>`<button type="button" data-d="${d}" data-m="${m}" aria-pressed="false" aria-label="${['行ける','調整すれば行ける','行けない'][i]}">${m}</button>`).join('')}</div><div class="r" hidden><div class="bar"><i></i><i></i></div><span class="sub"></span></div></div>`).join('');
+const paint=()=>document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',pick[b.dataset.d]===b.dataset.m));
+const say=t=>$('msg').textContent=t;
+const id=n=>{let a=2166136261,b=5381;for(const c of n.normalize('NFKC').toLowerCase()){const k=c.codePointAt(0);a=Math.imul(a^k,16777619);b=Math.imul(b,33)^k}return 'v'+(a>>>0).toString(36)+(b>>>0).toString(36)};
+const mark=(v,d)=>M.includes(v.p?.[d])?v.p[d]:'-';
+const slow=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),10000))]);
+
+function draw(){
+  const n=votes.length,s=D.map(([d,w])=>({d,w,y:votes.filter(v=>mark(v,d)==='○').length,t:votes.filter(v=>mark(v,d)==='△').length}));
+  const top=[...s].sort((a,b)=>b.y-a.y||b.t-a.t)[0],best=n&&top.y+top.t?s.filter(x=>x.y===top.y&&x.t===top.t):[];
+  for(const x of s){const e=$('d'+x.d),r=e.querySelector('.r'),i=r.querySelectorAll('i');r.hidden=!n;e.classList.toggle('best',best.includes(x));
+    if(n){i[0].style.width=x.y/n*100+'%';i[1].style.width=x.t/n*100+'%';r.lastElementChild.textContent=`○${x.y}　△${x.t}　×${votes.filter(v=>mark(v,x.d)==='×').length}`}}
+  $('top').innerHTML=!n?'まだ投票がありません。最初の一票をどうぞ。':!best.length?`${n}人が回答。行ける日はまだありません。`:`${best.length>1?'同数で並んでいます':'いまの最有力'}<br><b>${best.map(x=>`12月${x.d}日(${x.w})`).join('、')}</b><br><span class="sub">${n}人が回答。○の多い順、同数なら△の多い順。</span>`;
+  $('list').innerHTML=!n?'<p class="sub">投票すると、ここに名前と回答が並びます。</p>':`<div class="v sub"><span>名前を押すと修正</span>${D.map(x=>`<span>${x[0]}</span>`).join('')}<span></span></div>`+votes.map((v,i)=>`<div class="v"><button class="n" data-e="${i}">${esc(v.name)}</button>${D.map(([d])=>`<span class="${mark(v,d)==='○'?'y':''}">${mark(v,d)}</span>`).join('')}<button data-x="${i}" aria-label="${esc(v.name)}の回答を削除">削除</button>${v.memo?`<small>${esc(v.memo)}</small>`:''}</div>`).join('');
+}
+function off(t){$('top').textContent=t;$('list').innerHTML='<p class="sub">この画面では集計を表示できません。</p>';$('imp').hidden=true}
+function form(){
+  const name=$('name').value.trim(),memo=$('memo').value.trim();
+  const miss=D.filter(x=>!pick[x[0]]).map(x=>x[0]+'日');
+  if(miss.length){say(miss.join('、')+'が未回答です。');return null}
+  if(!name){say('名前を入れてください。');$('name').focus();return null}
+  return {name,memo,p:{...pick}};
+}
+const save=v=>slow(db.doc('votes/'+id(v.name)).set({name:v.name,memo:v.memo||'',p:v.p,at:v.at||Date.now()}));
+function reset(){pick={};$('name').value=$('memo').value='';$('out').hidden=true;paint()}
+async function copy(v){
+  const t=`${TAG}${v.name}\n${D.map(([d,w])=>`${d}(${w})${v.p[d]}`).join(' ')}${v.memo?`\nひとこと：${v.memo}`:''}`;
+  $('out').value=t;$('out').hidden=false;
+  try{await navigator.clipboard.writeText(t);say('コピーしました。LINEに貼り付けて送ってください。')}
+  catch{$('out').select();say('下の文を長押しでコピーして、幹事に送ってください。')}
+}
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.d]=b.dataset.m;paint();say('')};
+$('f').onsubmit=async e=>{
+  e.preventDefault();if($('send').hidden)return $('copy').click();const v=form();if(!v||busy)return;
+  if(!db||!loaded)return say('この画面からは直接投票できません。「LINEで送る回答文をコピー」を使ってください。');
+  const old=votes.some(o=>id(o.name)===id(v.name));busy=true;$('send').disabled=true;say('送信しています');
+  try{await save(v);reset();say(`${v.name}さんの回答を${old?'更新':'保存'}しました。`)}
+  catch{say('保存できませんでした。「LINEで送る回答文をコピー」で幹事に送ってください。')}
+  busy=false;$('send').disabled=false;
+};
+$('copy').onclick=()=>{const v=form();if(v)copy(v)};
+$('list').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const v=votes[b.dataset.e??b.dataset.x];if(!v)return;
+  if(b.dataset.e!=null){pick={...v.p};$('name').value=v.name;$('memo').value=v.memo||'';paint();say(`${v.name}さんの回答を修正中です。`);$('f').scrollIntoView();return}
+  b.disabled=true;$('undoBox').hidden=false;
+  try{await slow(db.doc('votes/'+v.id).delete());last=v;$('undo').hidden=false;$('undoT').textContent=`${v.name}さんの回答を削除しました。`}
+  catch{b.disabled=false;$('undo').hidden=true;$('undoT').textContent='削除できませんでした。'}
+};
+$('undo').onclick=async()=>{if(!last)return;try{await save(last);last=null;$('undoBox').hidden=true}catch{$('undoT').textContent='元に戻せませんでした。'}};
+$('take').onclick=async()=>{
+  const got=[];let bad=0;
+  for(const c of $('paste').value.split(TAG).slice(1)){
+    const L=c.split('\n'),name=L[0].trim().slice(0,20),p={};
+    for(const [d] of D){const m=c.slice(L[0].length).match(new RegExp(d+'\\([火水木金]\\)([○△×])'));if(m)p[d]=m[1]}
+    const memo=(c.match(/ひとこと：(.*)/)?.[1]||'').trim().slice(0,60);
+    name&&Object.keys(p).length===4?got.push({name,p,memo}):bad++;
+  }
+  if(!got.length)return $('impMsg').textContent='回答文が見つかりません。「'+TAG+'」から始まる文を貼ってください。';
+  if(!db||!loaded)return $('impMsg').textContent='集計につながっていません。少し待ってからもう一度。';
+  $('take').disabled=true;
+  try{for(const v of got)await save(v);$('paste').value='';$('impMsg').textContent=`${got.length}人分を取り込みました。${bad?`${bad}件は読み取れませんでした。`:''}`}
+  catch{$('impMsg').textContent='保存できませんでした。もう一度お試しください。'}
+  $('take').disabled=false;
+};
+// GitHub Pages版：集計は幹事の端末のlocalStorageに保存する（幹事画面は #host）
+const KEY='sauna-votes-2026-12';let store={};
+try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const sync=()=>{votes=Object.entries(store).map(([id,v])=>({...v,id})).sort((a,b)=>(a.at||0)-(b.at||0));draw()};
+const put=n=>{localStorage.setItem(KEY,JSON.stringify(n));store=n;sync()};
+db={doc:p=>{const k=p.slice(6);return{set:async v=>put({...store,[k]:v}),delete:async()=>{const n={...store};delete n[k];put(n)}}}};
+loaded=true;
+$('sum').onclick=async()=>{
+  if(!votes.length)return $('impMsg').textContent='まだ回答がありません。';
+  const c=(d,m)=>votes.filter(v=>mark(v,d)===m).length;
+  const t='サウナニューカナコ厚木 日程の集計\n'+D.map(([d,w])=>`12/${d}(${w}) ${M.map(m=>m+c(d,m)).join(' ')}`).join('\n')+`\n回答：${votes.map(v=>v.name).join('、')}`;
+  try{await navigator.clipboard.writeText(t);$('impMsg').textContent='集計結果をコピーしました。'}catch{$('paste').value=t;$('paste').select();$('impMsg').textContent='上の文を長押しでコピーしてください。'}
+};
+function mode(){
+  const h=location.hash==='#host';$('host').hidden=$('send').hidden=!h;$('copy').classList.toggle('main',!h);
+  if(h)sync();else{$('top').textContent='行ける日を選んで、回答をLINEで送ってください。';document.querySelectorAll('.r').forEach(e=>e.hidden=true)}
+}
+addEventListener('hashchange',mode);mode();
+}
+</script>
+</body>
+</html>
