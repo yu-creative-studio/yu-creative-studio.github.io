@@ -5,67 +5,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>サウナ日程投票</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="サウナニューカナコ厚木、いつ行く？">
+<meta property="og:title" content="サウナニューカナコ厚木、いつ行きます？">
 <meta property="og:description" content="12月22日〜25日の日程投票">
+<meta property="og:image" content="https://yu-creative-studio.github.io/sauna-vote/images/room.jpg">
+<meta name="theme-color" content="#1a0c06">
+<link rel="preload" as="image" href="images/room.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0d363e;--deep:#082930;--line:#3c6770;--ink:#f3f7f6;--sub:#b5cdd0;--hot:#ff7a52}
+:root{color-scheme:dark;--soot:#1a0c06;--ink:#fbeedd;--sub:#d9bda0;--hot:#ff8a45;--cool:#8fd0dc;--min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
-h1,h2,.d b,#top b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.2;margin:0}
-h2{font-size:24px;margin-bottom:12px}
+body{margin:0;background:var(--soot);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--min);font-weight:700;margin:0}h2{font-size:26px;line-height:1.3;margin-bottom:8px}
 p{margin:0}.sub{color:var(--sub);font-size:14px}
-.w{max-width:720px;margin:auto;padding:32px 20px}
+.w{max-width:920px;margin:auto;padding-inline:20px}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:4px;border:1px solid var(--line);background:none;padding:8px 14px}
-input,textarea{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:48px}
-label{display:block;font-size:14px;margin:18px 0 6px}
-:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-.main{background:var(--hot);border-color:var(--hot);color:#25100a;font-weight:700}
+button{cursor:pointer;min-height:44px;border:1px solid #ffffff40;background:#0003;border-radius:3px;padding:8px 16px}
+input,textarea{width:100%;background:#03161dB8;border:1px solid #8fd0dc59;border-radius:3px;padding:11px 14px;min-height:50px}
+label{display:block;font-size:14px;margin:20px 0 6px}::placeholder{color:#a9c4ca}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.main{background:linear-gradient(#ffa664,#f0702c);border:0;color:#2a1005;font-weight:700;min-height:56px;box-shadow:0 6px 30px #ff7a3559}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-h1{font-size:clamp(30px,8vw,44px)}h1 span{display:inline-block}
-#top{margin-top:16px;padding:14px 0;border-block:1px solid var(--line)}
-#top b{font-size:24px;color:var(--hot)}
-.d{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.d b{font-size:50px;line-height:1}.d .wk{display:inline-block;font-size:15px;margin-left:5px}
-.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pick button{font-size:22px;line-height:1;min-height:52px;padding:0}
-.pick button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink);font-weight:700}
-.r{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:6px}
-.bar{flex:1;height:6px;background:var(--deep);display:flex}.bar i{background:var(--hot)}.bar i+i{background:#8fb4b9}
-.best .bar{height:10px}
-.act{display:grid;gap:10px;margin-top:20px}
-#msg{min-height:26px;margin-top:10px;font-weight:500}
+.hero{position:relative;height:min(84svh,760px);min-height:540px;overflow:hidden;background:#2a1208 url(images/room.jpg) 22% 60%/cover}
+.hero::before{content:"";position:absolute;inset:-6%;background:radial-gradient(circle at 22% 62%,#ff9a4a4d,transparent 34%);animation:ember 5s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a0c0699,#1a0c0600 35%,#1a0c0600 62%,var(--soot) 99%),linear-gradient(270deg,#1a0c06c7,#1a0c0600 62%)}
+@keyframes ember{from{opacity:.35}to{opacity:1}}
+.st{position:absolute;left:0;bottom:8%;width:200%;height:88%;background:url(images/steam.webp) 0 0/50% 100%;opacity:.55;animation:drift 46s linear infinite}
+.st+.st{height:70%;bottom:0;opacity:.4;background-position:37% 0;animation-duration:29s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+h1{position:absolute;z-index:2;top:clamp(36px,8svh,72px);right:max(24px,calc(50vw - 440px));writing-mode:vertical-rl;font-size:clamp(50px,8.6svh,74px);line-height:1.15;letter-spacing:.08em;text-shadow:0 2px 24px #1a0c06}
+h1 small{display:block;font-size:17px;font-weight:500;letter-spacing:.22em;margin-right:14px;line-height:1.6}
+h1 span{display:block}
 </style>
-<main class="w">
-<h1><span>サウナニューカナコ</span><span>厚木、いつ行く？</span></h1>
-<div id="top" aria-live="polite"><span id="lead">集計を読み込んでいます</span></div>
+<header class="hero"><div class="st"></div><div class="st"></div>
+<h1><small>サウナニューカナコ厚木</small><span>いつ行きます？</span></h1></header>
+
 <form id="f">
+<style>
+#board{padding:8px 0 56px;background:repeating-linear-gradient(#0000 0 70px,#0a0402 70px 73px,#ffffff08 73px 74px),linear-gradient(var(--soot),#2b150b 60%,#1f0e07)}
+#top{min-height:56px;font-size:17px}#top b{font:700 30px/1.35 var(--min);color:#ffb27a}
+#days{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 20px;margin-top:26px}
+.d{position:relative;padding-top:34px;display:flex;flex-direction:column;align-items:center}
+.d::before{content:"";position:absolute;top:0;left:-20px;right:-20px;height:9px;background:linear-gradient(#8d5b33,#4b2a14);box-shadow:0 5px 9px #0009}
+.d::after{content:"";position:absolute;top:5px;width:20px;height:48px;border:2px solid #d8c7a8;border-radius:10px;box-shadow:1px 2px 2px #0007}
+.fuda{width:min(100%,138px);aspect-ratio:5/6.4;background:radial-gradient(circle at 50% 16px,#140803 0 6px,#7a4c2a 6.5px 8px,#0000 8.5px),url(images/fuda.jpg) 0 0/cover;border-radius:5px;color:#2c1308;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px;box-shadow:inset 1px 1px 0 #ffe9c5a6,inset -2px -3px 5px #5a2f1280,0 12px 20px #0009;transform-origin:50% -20px;transition:transform .5s,filter .4s,box-shadow .4s}
+.d:nth-child(2) .fuda{background-position:0,70% 60%}.d:nth-child(3) .fuda{background-position:0,100% 20%}.d:nth-child(4) .fuda{background-position:0,30% 100%}
+.fuda b{font:700 66px/1 var(--min);text-shadow:0 0 3px #6b3413}.fuda span{font:700 17px/1.5 var(--min)}
+.d[data-v="○"] .fuda,.best .fuda{box-shadow:inset 1px 1px 0 #ffe9c5a6,inset -2px -3px 5px #5a2f1280,0 0 34px #ff8a45b3,0 12px 20px #0009}
+.d[data-v="×"] .fuda{filter:brightness(.5) saturate(.6)}
+.fuda:hover{transform:rotate(1.5deg)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:176px;margin-top:18px}
+.pick button{padding:0;min-height:50px;font-size:21px;line-height:1;border-radius:50%;aspect-ratio:1;width:100%;border:1px solid #0008;background:radial-gradient(circle at 35% 25%,#6d625b,#322b27 70%);box-shadow:0 3px 6px #0009,inset 0 1px 1px #ffffff2e;transition:background .25s,box-shadow .25s}
+.pick button[aria-pressed=true]{background:radial-gradient(circle at 45% 40%,#ffd09a,#f5772c 75%);color:#2a1005;font-weight:700;box-shadow:0 0 22px #ff8a45a6}
+.pick button[data-m="△"][aria-pressed=true]{background:radial-gradient(circle at 45% 40%,#f4dcae,#b98743 75%);box-shadow:0 0 12px #e0b06a66}
+.pick button[data-m="×"][aria-pressed=true]{background:radial-gradient(circle at 45% 40%,#dcecef,#7fa0a8 75%);color:#0c2830;box-shadow:none}
+.r{width:100%;max-width:176px;margin-top:14px;font-size:14px;text-align:center;color:var(--sub);white-space:nowrap}
+.bar{height:6px;background:#0008;border-radius:3px;display:flex;overflow:hidden;margin-bottom:4px}.bar i{background:var(--hot)}.bar i+i{background:#cda368}
+.lg{margin-top:30px;text-align:center}.lg span{display:inline-block;margin:0 8px}
+@media(min-width:760px){#days{grid-template-columns:repeat(4,1fr)}.fuda{width:160px}.fuda b{font-size:78px}}
+</style>
+<section id="board"><div class="w">
+<div id="top" aria-live="polite"></div>
 <div id="days"></div>
-<p class="sub" style="margin-top:10px">○ 行ける　△ 調整すれば行ける　× 行けない</p>
+<p class="sub lg"><span>○ 行ける</span><span>△ 調整すれば行ける</span><span>× 行けない</span></p>
+</div></section>
+<style>
+#bath{position:relative;padding:60px 0 64px;background:linear-gradient(#04202bB3,#04202b8c 40%,#04161eeb),url(images/water.jpg) 50% 0/cover}
+#bath::before{content:"";position:absolute;inset:0 0 auto;height:22px;background:linear-gradient(#fff3,#0000 25%,#0006),url(images/fuda.jpg) 0 40%/auto 500px;box-shadow:0 10px 18px #000a}
+#bath .w{max-width:560px}
+.act{display:grid;gap:12px;margin-top:28px}
+#msg{min-height:28px;margin-top:12px;font-weight:500}
+</style>
+<section id="bath"><div class="w">
+<h2>名前を入れて、送る</h2>
 <label for="name">名前</label><input id="name" maxlength="20" autocomplete="nickname">
 <label for="memo">ひとこと（任意）</label><input id="memo" maxlength="60" placeholder="例：19時以降なら行ける">
 <div class="act"><button class="main" id="send" hidden>この端末の集計に入れる</button><button type="button" id="copy">回答文をコピーしてLINEで送る</button></div>
 <p id="msg" role="status"></p>
 <textarea id="out" rows="4" readonly hidden aria-label="回答文"></textarea>
+</div></section>
 </form>
-</main>
 
 <style>
-.dark{background:var(--deep)}
-.v{display:grid;grid-template-columns:1fr repeat(4,34px) 60px;align-items:center;text-align:center;border-bottom:1px solid var(--line);padding:6px 0}
+#host{background:#04161e;padding:48px 0}
+#host .sub,footer.sub{color:#a9c4ca}
+.v{display:grid;grid-template-columns:1fr repeat(4,32px) 56px;align-items:center;text-align:center;border-bottom:1px solid #8fd0dc33;padding:6px 0}
 .v>:first-child{text-align:left;overflow-wrap:anywhere}
-.v button{border:0;padding:4px 0;font-size:14px;color:var(--sub)}.v button.n{font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
-.v small{grid-column:1/-1;text-align:left;color:var(--sub);font-size:14px}
+.v button{border:0;background:none;padding:4px 0;font-size:14px;color:#a9c4ca}.v button.n{font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fd0dc66}
+.v small{grid-column:1/-1;text-align:left;color:#a9c4ca;font-size:14px}
 .y{color:var(--hot);font-weight:700}
 details{margin-top:28px}summary{cursor:pointer;padding:10px 0}
+footer{background:#04161e;padding-block:32px 48px;border-top:1px solid #8fd0dc26}
+footer p+p{margin-top:6px}
 </style>
-<section class="dark" id="host" hidden><div class="w">
+<section id="host" hidden><div class="w">
 <h2>みんなの回答</h2><p class="sub">集計はこの端末のブラウザにだけ保存されます。</p>
 <div id="list"></div>
 <p id="undoBox" hidden style="margin-top:12px"><span id="undoT"></span> <button id="undo">元に戻す</button></p>
@@ -75,19 +113,19 @@ details{margin-top:28px}summary{cursor:pointer;padding:10px 0}
 <button id="take" style="margin-top:10px">取り込む</button> <button id="sum">集計結果をコピー</button><p id="impMsg" role="status"></p></details>
 </div></section>
 
-<footer class="w sub">
+<footer class="sub"><div class="w">
 <p>厚木市岡田1丁目3-1／無料駐車場あり</p>
 <p>候補日はすべて平日料金：90分 1,500円、120分 2,000円（2026年10月時点）</p>
 <p>通常は男性専用。レディースデイは月1回程度の予定。営業時間は公式の案内で確認を。</p>
-</footer>
+</div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i),D=[['22','火'],['23','水'],['24','木'],['25','金']],M=['○','△','×'],TAG='【サウナ日程】';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let pick={},votes=[],db=null,loaded=false,last=null,busy=false;
-$('days').innerHTML=D.map(([d,w])=>`<div class="d" id="d${d}"><div><b>${d}</b><span class="wk">(${w})</span></div><div class="pick" role="group" aria-label="12月${d}日">${M.map((m,i)=>`<button type="button" data-d="${d}" data-m="${m}" aria-pressed="false" aria-label="${['行ける','調整すれば行ける','行けない'][i]}">${m}</button>`).join('')}</div><div class="r" hidden><div class="bar"><i></i><i></i></div><span class="sub"></span></div></div>`).join('');
-const paint=()=>document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',pick[b.dataset.d]===b.dataset.m));
+$('days').innerHTML=D.map(([d,w])=>`<div class="d" id="d${d}"><div class="fuda"><b>${d}</b><span>${w}曜</span></div><div class="pick" role="group" aria-label="12月${d}日">${M.map((m,i)=>`<button type="button" data-d="${d}" data-m="${m}" aria-pressed="false" aria-label="${['行ける','調整すれば行ける','行けない'][i]}">${m}</button>`).join('')}</div><div class="r" hidden><div class="bar"><i></i><i></i></div><span></span></div></div>`).join('');
+const paint=()=>document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',pick[b.dataset.d]===b.dataset.m)),paintTag=()=>D.forEach(([d])=>$('d'+d).dataset.v=pick[d]||'');
 const say=t=>$('msg').textContent=t;
 const id=n=>{let a=2166136261,b=5381;for(const c of n.normalize('NFKC').toLowerCase()){const k=c.codePointAt(0);a=Math.imul(a^k,16777619);b=Math.imul(b,33)^k}return 'v'+(a>>>0).toString(36)+(b>>>0).toString(36)};
 const mark=(v,d)=>M.includes(v.p?.[d])?v.p[d]:'-';
@@ -98,7 +136,7 @@ function draw(){
   const top=[...s].sort((a,b)=>b.y-a.y||b.t-a.t)[0],best=n&&top.y+top.t?s.filter(x=>x.y===top.y&&x.t===top.t):[];
   for(const x of s){const e=$('d'+x.d),r=e.querySelector('.r'),i=r.querySelectorAll('i');r.hidden=!n;e.classList.toggle('best',best.includes(x));
     if(n){i[0].style.width=x.y/n*100+'%';i[1].style.width=x.t/n*100+'%';r.lastElementChild.textContent=`○${x.y}　△${x.t}　×${votes.filter(v=>mark(v,x.d)==='×').length}`}}
-  $('top').innerHTML=!n?'まだ投票がありません。最初の一票をどうぞ。':!best.length?`${n}人が回答。行ける日はまだありません。`:`${best.length>1?'同数で並んでいます':'いまの最有力'}<br><b>${best.map(x=>`12月${x.d}日(${x.w})`).join('、')}</b><br><span class="sub">${n}人が回答。○の多い順、同数なら△の多い順。</span>`;
+  $('top').innerHTML=!n?'まだ投票がありません。最初の一票をどうぞ。':!best.length?`${n}人が回答。行ける日はまだありません。`:`${best.length>1?'同数で並んでいます':'いまの最有力'}<br><b>${best.map(x=>`<span style="display:inline-block">12月${x.d}日(${x.w})</span>`).join('、')}</b><br><span class="sub">${n}人が回答。○の多い順、同数なら△の多い順。</span>`;
   $('list').innerHTML=!n?'<p class="sub">投票すると、ここに名前と回答が並びます。</p>':`<div class="v sub"><span>名前を押すと修正</span>${D.map(x=>`<span>${x[0]}</span>`).join('')}<span></span></div>`+votes.map((v,i)=>`<div class="v"><button class="n" data-e="${i}">${esc(v.name)}</button>${D.map(([d])=>`<span class="${mark(v,d)==='○'?'y':''}">${mark(v,d)}</span>`).join('')}<button data-x="${i}" aria-label="${esc(v.name)}の回答を削除">削除</button>${v.memo?`<small>${esc(v.memo)}</small>`:''}</div>`).join('');
 }
 function off(t){$('top').textContent=t;$('list').innerHTML='<p class="sub">この画面では集計を表示できません。</p>';$('imp').hidden=true}
@@ -110,14 +148,14 @@ function form(){
   return {name,memo,p:{...pick}};
 }
 const save=v=>slow(db.doc('votes/'+id(v.name)).set({name:v.name,memo:v.memo||'',p:v.p,at:v.at||Date.now()}));
-function reset(){pick={};$('name').value=$('memo').value='';$('out').hidden=true;paint()}
+function reset(){pick={};$('name').value=$('memo').value='';$('out').hidden=true;(paint(),paintTag())}
 async function copy(v){
   const t=`${TAG}${v.name}\n${D.map(([d,w])=>`${d}(${w})${v.p[d]}`).join(' ')}${v.memo?`\nひとこと：${v.memo}`:''}`;
   $('out').value=t;$('out').hidden=false;
   try{await navigator.clipboard.writeText(t);say('コピーしました。LINEに貼り付けて送ってください。')}
   catch{$('out').select();say('下の文を長押しでコピーして、幹事に送ってください。')}
 }
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.d]=b.dataset.m;paint();say('')};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick[b.dataset.d]=b.dataset.m;(paint(),paintTag());say('')};
 $('f').onsubmit=async e=>{
   e.preventDefault();if($('send').hidden)return $('copy').click();const v=form();if(!v||busy)return;
   if(!db||!loaded)return say('この画面からは直接投票できません。「LINEで送る回答文をコピー」を使ってください。');
@@ -130,7 +168,7 @@ $('copy').onclick=()=>{const v=form();if(v)copy(v)};
 $('list').onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;
   const v=votes[b.dataset.e??b.dataset.x];if(!v)return;
-  if(b.dataset.e!=null){pick={...v.p};$('name').value=v.name;$('memo').value=v.memo||'';paint();say(`${v.name}さんの回答を修正中です。`);$('f').scrollIntoView();return}
+  if(b.dataset.e!=null){pick={...v.p};$('name').value=v.name;$('memo').value=v.memo||'';(paint(),paintTag());say(`${v.name}さんの回答を修正中です。`);$('f').scrollIntoView();return}
   b.disabled=true;$('undoBox').hidden=false;
   try{await slow(db.doc('votes/'+v.id).delete());last=v;$('undo').hidden=false;$('undoT').textContent=`${v.name}さんの回答を削除しました。`}
   catch{b.disabled=false;$('undo').hidden=true;$('undoT').textContent='削除できませんでした。'}
@@ -166,7 +204,7 @@ $('sum').onclick=async()=>{
 };
 function mode(){
   const h=location.hash==='#host';$('host').hidden=$('send').hidden=!h;$('copy').classList.toggle('main',!h);
-  if(h)sync();else{$('top').textContent='行ける日を選んで、回答をLINEで送ってください。';document.querySelectorAll('.r').forEach(e=>e.hidden=true)}
+  if(h)sync();else{$('top').textContent='行ける日の札に、○△×を付けてください。';document.querySelectorAll('.r').forEach(e=>e.hidden=true)}
 }
 addEventListener('hashchange',mode);mode();
 }
